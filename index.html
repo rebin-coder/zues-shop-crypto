@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zues Shop - Crypto Exchange</title>
+    
+    <!-- SEO Meta Tags for Search Engines -->
+    <meta name="description" content="Zues Shop - Secure and fast digital assets and cryptocurrency exchange ecosystem. Buy Monero (XMR), Solana (SOL), and Litecoin (LTC) instantly.">
+    <meta name="keywords" content="Zues Shop, crypto store, buy Monero, buy XMR, buy Solana, buy Litecoin, cryptocurrency exchange, secure digital assets">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="i4m_zues">
+
+    <!-- Open Graph Meta Tags (For better preview when sharing on Telegram, Discord) -->
+    <meta property="og:title" content="Zues Shop - Secure Digital Assets Ecosystem">
+    <meta property="og:description" content="Fast and reliable cryptocurrency trading interface. Order clean crypto assets directly with end-to-end security.">
+    <meta property="og:type" content="website">
+    <meta property="og:theme-color" content="#00f2fe">
+    
+    <!-- CSS Styles for Modern Ultra Dark Theme -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar Style */
+        nav {
+            background-color: #0c0c0e;
+            border-bottom: 1px solid #1f1f23;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #a1a1aa;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00f2fe;
+        }
+
+        /* Header Style */
+        header {
+            background: linear-gradient(180deg, #111115 0%, #09090b 100%);
+            padding: 60px 20px 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1f1f23;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #71717a;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            flex-grow: 1;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #00f2fe;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-bottom: 80px;
+        }
+
+        /* Card Style */
+        .product-card {
+            background-color: #121215;
+            border: 1px solid #1f1f23;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #00f2fe;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(45deg, #18181b, #121215);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00f2fe;
+            font-size: 2.5rem;
+            font-weight: bold;
+            border-bottom: 1px solid #1f1f23;
+        }
+
+        .product-info {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: #a1a1aa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            color: #00ff87;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Info Sections (About / Rules) */
+        .info-section {
+            background-color: #121215;
+            border: 1px solid #1f1f23;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            scroll-margin-top: 80px;
+        }
+
+        .info-section p, .info-section ul {
+            color: #a1a1aa;
+            line-height: 1.7;
+        }
+
+        .info-section ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .info-section ul li {
+            margin-bottom: 8px;
+        }
+
+        /* --------------------------------- */
+        /* STYLES FOR THE MODAL POPUP FORM   */
+        /* --------------------------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: #121215;
+            border: 1px solid #1f1f23;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 242, 254, 0.1);
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .modal-header p {
+            font-size: 0.9rem;
+            color: #a1a1aa;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #71717a;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover {
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: #e4e4e7;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background-color: #09090b;
+            border: 1px solid #1f1f23;
+            padding: 12px;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #00f2fe;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000000;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #0c0c0e;
+            border-top: 1px solid #1f1f23;
+            font-size: 0.95rem;
+            color: #71717a;
+        }
+
+        footer span {
+            color: #00f2fe;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">ZUES SHOP</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#products">Assets</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#rules">Rules</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <h1>ZUES SHOP</h1>
+        <p>Your trusted ecosystem for secure digital assets & cryptocurrency</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Products Grid -->
+        <h2 class="section-title" id="products">Available Crypto Assets</h2>
+        <div class="products-grid">
+            
+            <!-- Card 1 -->
+            <div class="product-card">
+                <div class="product-image" style="color: #d37115;">XMR</div>
+                <div class="product-info">
+                    <h3 class="product-title">0.3 Monero (XMR)</h3>
+                    <p class="product-description">Privacy-focused asset deployment. Fast wallet routing via standard blockchain consensus.</p>
+                    <div class="product-price">50$</div>
+                    <button class="buy-btn" onclick="openOrderModal('0.3 Monero (XMR)')">Order</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="product-card">
+                <div class="product-image" style="color: #d37115;">XMR</div>
+                <div class="product-info">
+                    <h3 class="product-title">0.6 Monero (XMR)</h3>
+                    <p class="product-description">Extended privacy asset tier. Verified clearing directly to your secure destination link.</p>
+                    <div class="product-price">100$</div>
+                    <button class="buy-btn" onclick="openOrderModal('0.6 Monero (XMR)')">Order</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="product-card">
+                <div class="product-image" style="color: #8247e5;">SOL</div>
+                <div class="product-info">
+                    <h3 class="product-title">6 Solana (SOL)</h3>
+                    <p class="product-description">High-speed ecosystem asset. Ideal for dynamic network interactions and quick settlements.</p>
+                    <div class="product-price">300$</div>
+                    <button class="buy-btn" onclick="openOrderModal('6 Solana (SOL)')">Order</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="product-card">
+                <div class="product-image" style="color: #345d9d;">LTC</div>
+                <div class="product-info">
+                    <h3 class="product-title">24 Litecoin (LTC)</h3>
+                    <p class="product-description">Ultra-fast microtransactions asset with near-zero friction and optimized routing.</p>
+                    <div class="product-price">900$</div>
+                    <button class="buy-btn" onclick="openOrderModal('24 Litecoin (LTC)')">Order</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- About Section -->
+        <div class="info-section" id="about">
+            <h2 class="section-title">About Zues Shop</h2>
+            <p>We accept no responsibility or liability for any direct or indirect damages, losses, or injuries resulting from the use of our products, services, or website. By purchasing from us or using our services, you agree to assume all associated risk.</p>
+        </div>
+
+        <!-- Rules Section -->
+        <div class="info-section" id="rules">
+            <h2 class="section-title">Transaction Rules</h2>
+            <ul>
+                <li>All exchange procedures are processed directly via Telegram through <b>@i4m_zues</b>.</li>
+                <li>Make sure to double-check your deposit wallet address network. We are not responsible for wrong inputs.</li>
+                <li>Please note that we only conduct cryptocurrency transactions through our official Telegram channel/account. We accept no responsibility for any transactions made outside of our Telegram. All crypto payments are final and non-refundable.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- --------------------------------- -->
+    <!-- DYNAMIC POPUP MODAL FORM HTML     -->
+    <!-- --------------------------------- -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            <div class="modal-header">
+                <h3 id="modalProductTitle">Order Form</h3>
+                <p>Fill in details to finalize order on Telegram</p>
+            </div>
+            
+            <form id="cryptoOrderForm" onsubmit="sendOrder(event)">
+                <!-- Hidden inputs to hold currency name -->
+                <input type="hidden" id="selectedProduct">
+
+                <div class="form-group">
+                    <label for="amount">Amount (USD / Coins)</label>
+                    <input type="text" id="amount" placeholder="e.g. 1000 USDT or 0.5 BTC" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="network">Network Type</label>
+                    <select id="network">
+                        <option value="Native Network">Native Blockchain Network</option>
+                        <option value="TRC-20">TRC-20</option>
+                        <option value="ERC-20">ERC-20</option>
+                        <option value="BEP-20">BEP-20 (BSC)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="wallet">Your Wallet Address</label>
+                    <input type="text" id="wallet" placeholder="Paste your crypto wallet address" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Order via Telegram</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        Developed by <span>i4m_zues</span> &copy; 2026
+    </footer>
+
+    <!-- JavaScript For Form Management & Telegram Redirect -->
+    <script>
+        // کردنەوەی فۆرمەکە
+        function openOrderModal(productName) {
+            document.getElementById('selectedProduct').value = productName;
+            document.getElementById('modalProductTitle').innerText = "Order " + productName;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        // داخستنی فۆرمەکە
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.getElementById('cryptoOrderForm').reset();
+        }
+
+        // ناردنی زانیاری فۆرمەکە بۆ تەلەگرام کاتێک کلیک لە سەبمیت دەکات
+        function sendOrder(event) {
+            event.preventDefault(); // ڕێگری لە ڕیفریش بوون دەکات
+            
+            const product = document.getElementById('selectedProduct').value;
+            const amount = document.getElementById('amount').value;
+            const network = document.getElementById('network').value;
+            const wallet = document.getElementById('wallet').value;
+            
+            const telegramUsername = "i4m_zues"; 
+            
+            // کۆکردنەوەی هەموو زانیارییەکان لە ناو یەک نامەی تەلەگرامدا
+            const messageText = `⚡ NEW CRYPTO ORDER ⚡\n\n` +
+                                `🔹 Asset: ${product}\n` +
+                                `🔹 Amount: ${amount}\n` +
+                                `🔹 Network: ${network}\n` +
+                                `🔹 Address: ${wallet}`;
+                                
+            const encodedText = encodeURIComponent(messageText);
+            
+            // کردنەوەی تەلەگرام
+            window.open("https://t.me/" + telegramUsername + "?text=" + encodedText, "_blank");
+            
+            // داخستنی فۆرمەکە بە شێوەیەکی ئۆتۆماتیکی
+            closeOrderModal();
+        }
+    </script>
+
+</body>
+</html>
