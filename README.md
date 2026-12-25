@@ -1,3 +1,4 @@
+![Screenshot](screenshot.png)
 # ⚡ Zues Shop - Crypto Exchange Interface
 
 A sleek, ultra-dark responsive web interface designed for showcasing digital assets and handling direct cryptocurrency order requests via Telegram. Built cleanly as a single-file frontend project using **HTML5, CSS3, and Vanilla JavaScript**.
